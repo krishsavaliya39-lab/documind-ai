@@ -15,6 +15,7 @@ A Django web app that answers questions from your documents and shows the source
 6. python manage.py runserver
 
 ## Screenshots
+
 ### Ask your documents
 <img width="600" alt="127 0 0 1_8000_ask__from=docs gemini=1" src="https://github.com/user-attachments/assets/2f479883-8a06-4cd1-afb4-c79a404743ae" />
 ### Documents
