@@ -18,11 +18,11 @@ A Django web app that answers questions from your documents and shows the source
 
 ### Ask your documents
 
-<img width="600" alt="Ask page" src="https://github.com/user-attachments/assets/2f479883-8a06-4cd1-afb4-c79a404743ae" />
+<img width="600" alt="127 0 0 1_8000_ask__from=docs gemini=1 (1)" src="https://github.com/user-attachments/assets/50cd0d21-0745-49da-98e1-23d8fcf82c67" />
 
 ### Documents
 
-<img width="600" alt="Documents page" src="https://github.com/user-attachments/assets/570b70d3-2be7-4336-89d4-50617df9afcd" />
+<img width="600" alt="127 0 0 1_8000_documents_ (1)" src="https://github.com/user-attachments/assets/12254b53-1d7f-4376-99cd-0bdad6a7fbb1" />
 
 ### Home
 
