@@ -1,0 +1,6 @@
+<h2>Welcome, {{ user.username }}</h2>
+<a href="{% url 'upload' %}">My Documents</a>
+<form method="post" action="{% url 'logout' %}">
+  {% csrf_token %}
+  <button>Logout</button>
+</form>

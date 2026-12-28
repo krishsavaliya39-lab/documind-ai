@@ -1,0 +1,55 @@
+{% include 'style.html' %}
+<style>
+.card{background:#fff;border:1px solid #d5deec;border-radius:14px;padding:18px 22px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.step{background:#fff;border:1px solid #d5deec;border-radius:14px;padding:16px;text-align:center}
+.step span{display:block;font-size:42px}
+.card li{background:none;border:0;padding:0;list-style-position:outside;margin-left:20px}
+svg{max-width:100%}
+</style>
+<h2>&#128214; About DocuMind AI</h2>
+<div class="card" style="text-align:center">
+  <svg width="420" height="130" viewBox="0 0 420 130" role="img" aria-label="Document to AI answer">
+    <rect x="20" y="15" width="80" height="100" rx="8" fill="#2747c7"/>
+    <path d="M35 40h50M35 58h50M35 76h32" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M120 65h55m-12-10 12 10-12 10M245 65h55m-12-10 12 10-12 10" stroke="#1c2942" stroke-width="4" fill="none"/>
+    <circle cx="210" cy="65" r="28" fill="#ffe066"/><text x="210" y="73" text-anchor="middle" font-size="22" font-weight="bold" fill="#1c2942">AI</text>
+    <rect x="315" y="30" width="90" height="62" rx="14" fill="#1c2942"/><path d="M335 92v20l22-20z" fill="#1c2942"/>
+    <path d="M332 52h56M332 70h38" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+  <p>Upload a file, ask a question and get an answer with its source.</p>
+</div>
+
+<h3>How it works</h3>
+<div class="grid">
+  <div class="step"><span>&#128228;</span><b>1. Upload</b><br>Add your file</div>
+  <div class="step"><span>&#9986;&#65039;</span><b>2. Split</b><br>Text is cut into parts</div>
+  <div class="step"><span>&#128269;</span><b>3. Search</b><br>Closest parts are found</div>
+  <div class="step"><span>&#129302;</span><b>4. Answer</b><br>AI writes the reply</div>
+</div>
+
+<div class="card">
+  <h3>Features</h3>
+  <ul>
+    <li>Register and log in securely</li>
+    <li>Upload PDF, Word, PowerPoint, Excel, CSV, text and image files</li>
+    <li>View and delete your files</li>
+    <li>Ask about one document or all of them</li>
+    <li>Answer from your document with page or slide number, when available</li>
+    <li>A separate AI answer, and an AI chatbot for general questions</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>Built with</h3>
+  <ul>
+    <li>Python, Django and SQLite</li>
+    <li>Sentence Transformers for search</li>
+    <li>An AI model API for answers and image reading</li>
+    <li>HTML, CSS and a little JavaScript</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>Please note</h3>
+  <p>AI answers can be wrong, so check the source. Text and images are sent to an external AI service (Google), so do not upload private files.</p>
+</div>
+<div class="card"><h3>Developer</h3><p>Krish</p></div>

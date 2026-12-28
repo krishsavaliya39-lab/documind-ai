@@ -1,0 +1,65 @@
+{% include 'style.html' %}
+<style>
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:24px;background:linear-gradient(135deg,#1c2942,#2747c7);color:#fff;border-radius:16px;padding:28px}
+.hero h2{margin:0}
+.hero div{flex:1;min-width:220px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0}
+.tile{background:#fff;border:1px solid #d5deec;border-radius:14px;padding:22px;text-align:center;text-decoration:none;color:#1c2942}
+.tile:hover{border-color:#2747c7}
+.tile span{display:block;font-size:44px}
+</style>
+<form method="post" action="{% url 'logout' %}" style="background:none;border:0;padding:0;margin:0 0 10px;text-align:right">{% csrf_token %}<button style="background:#b3261e">Logout</button></form>
+<div class="hero">
+  <div>
+    <h2>&#128075; Welcome, {{ user.username }}</h2>
+    <p>Your documents, your questions, quick answers.</p>
+  </div>
+  <svg width="140" height="120" viewBox="0 0 140 120" aria-hidden="true">
+    <rect x="15" y="10" width="75" height="100" rx="8" fill="#fff"/>
+    <path d="M28 32h48M28 48h48M28 64h34" stroke="#2747c7" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="90" cy="76" r="24" fill="#ffe066"/>
+    <path d="M107 93l18 18" stroke="#ffe066" stroke-width="10" stroke-linecap="round"/>
+  </svg>
+</div>
+<div class="tiles">
+  <a class="tile" href="/documents/"><span>&#128193;</span><b>My Documents</b><br>Upload or delete files</a>
+  <a class="tile" href="/ask/"><span>&#129302;</span><b>Ask a Question</b><br>Get answers with sources</a>
+  <a class="tile" href="/about/"><span>&#128161;</span><b>About</b><br>See how it works</a>
+</div>
+
+
+{% include 'why.html' %}
+<style id="home-info">
+form{box-shadow:none}
+.info{background:#fff;border:1px solid #d5deec;border-radius:14px;padding:20px 24px;margin:18px 0}
+.info h3{margin-top:0}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;text-align:center}
+.three span{display:block;font-size:36px}
+.chip{display:inline-block;background:#eef2fb;border:1px solid #d5deec;border-radius:20px;padding:5px 14px;margin:4px}
+</style>
+
+<div class="info">
+  <h3>How it works</h3>
+  <div class="three">
+    <div><span>&#128228;</span><b>1. Upload</b><br>Add your document</div>
+    <div><span>&#10067;</span><b>2. Ask</b><br>Type your question</div>
+    <div><span>&#9989;</span><b>3. Get the answer</b><br>Check the source</div>
+  </div>
+</div>
+
+<div class="info">
+  <h3>Supported files</h3>
+  <span class="chip">PDF</span><span class="chip">Word</span><span class="chip">PowerPoint</span><span class="chip">Excel</span><span class="chip">CSV</span><span class="chip">Text</span><span class="chip">Images</span>
+</div>
+
+<div class="info">
+  <h3>Try asking</h3>
+  <span class="chip">Summarize this document</span>
+  <span class="chip">What are the main topics?</span>
+  <span class="chip">What is covered in Unit 1?</span>
+</div>
+
+<p style="text-align:center;color:#5b6780">DocuMind AI &middot; Built with Python, Django and AI<br>AI answers can be wrong. Please check the source.</p>
+
+
+

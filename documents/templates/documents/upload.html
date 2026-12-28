@@ -1,0 +1,26 @@
+{% include 'style.html' %}
+{% include 'banner.html' %}
+<h2>&#128193; My Documents</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button>Upload</button>
+</form>
+<ul style="list-style:none">
+  {% for d in documents %}
+    <li style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <span>{{ d.file.name|slice:"10:" }} ({{ d.status }})</span>
+      <form method="post" action="{% url 'delete' d.pk %}"
+            style="margin:0;padding:0;border:0"
+            onsubmit="return confirm('Delete this file?')">
+        {% csrf_token %}
+        <button style="background:#b3261e;padding:6px 14px">Delete</button>
+      </form>
+    </li>
+  {% empty %}
+    <li>No documents yet.</li>
+  {% endfor %}
+</ul>
+
+<p><a class="btn" href="/ask/?from=docs">Ask a Question</a></p>
+

@@ -1,0 +1,69 @@
+{% include 'style.html' %}
+<style>
+body{max-width:1100px}
+.part{background:#fff;border:1px solid #d5deec;border-radius:14px;padding:16px;margin:14px 0}
+.pick{display:inline-block;text-decoration:none;color:#1c2942;border:1px solid #d5deec;border-radius:8px;padding:8px 14px;margin:4px;overflow-wrap:anywhere}
+.pick.on{background:#ffe066}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.col{flex:1;min-width:300px}
+.part form{border:0;padding:0;margin:0;display:flex;gap:8px}
+.part input{flex:1}
+.text{white-space:pre-wrap}
+.red{color:#c00;font-weight:700;border-bottom:2px solid #c00}
+</style>
+{% include 'banner.html' %}
+<h2>&#129302; Ask your documents</h2>
+<div class="part">
+  <b>Your documents</b><br>
+  <a class="pick {% if not selected %}on{% endif %}" href="?{% if open %}gemini=1{% endif %}">All documents</a>
+  {% for d in documents %}
+    <a class="pick {% if d == selected %}on{% endif %}" href="?doc={{ d.pk }}{% if open %}&gemini=1{% endif %}">{{ d.file.name|slice:"10:" }}</a>
+  {% endfor %}
+  {% if selected %}<a href="/file/{{ selected.pk }}/" target="_blank">View file</a>{% endif %}
+</div>
+<div class="part">
+  <form method="post">{% csrf_token %}<input name="question" placeholder="Ask about your document" required><button>Ask</button><button class="back" name="clear" formnovalidate>Clear chat</button></form>
+</div>
+<a class="btn" href="?{{ toggle }}">{% if open %}Close AI chatbot{% else %}Open AI chatbot{% endif %}</a>
+<button type="button" class="btn" onclick="var h=document.getElementById('hist');h.hidden=!h.hidden">Question history</button>
+<div class="part" id="hist" hidden>
+  <b>Question history</b>
+  {% for q in qhist %}<div class="pick" style="display:block;cursor:pointer" onclick="document.querySelector('[name=question]').value=this.textContent">{{ q }}</div>{% empty %}<p>No questions yet.</p>{% endfor %}
+  <form method="post">{% csrf_token %}<button name="clear_history" style="background:#b3261e">Clear history</button></form>
+</div>
+{% if error %}<p class="red">{{ error }}</p>{% endif %}
+<div class="row">
+  <div class="col part">
+    <b>Answers</b>
+    {% for h in history %}
+      <p><b>Q: {{ h.q }}</b></p>
+      <b>From your document</b>
+      {% if h.doc %}
+        <div class="text">{{ h.doc }}</div>
+        <small>Source: {{ h.pages|join:", " }}</small>
+      {% else %}
+        <div class="red">This answer is outside your document.</div>
+      {% endif %}
+      <p><b>AI answer</b></p>
+      <div class="text">{{ h.general }}</div>
+      <hr>
+    {% empty %}
+      <p>Your answers will appear here.</p>
+    {% endfor %}
+  </div>
+  {% if open %}
+  <div class="col part">
+    <b>AI chatbot</b>
+    {% for m in side %}
+      <p><b>You:</b> {{ m.q }}</p>
+      <div class="text">{{ m.a }}</div>
+    {% empty %}
+      <p>Ask AI anything.</p>
+    {% endfor %}
+    <form method="post">{% csrf_token %}<input type="hidden" name="mode" value="gemini"><input name="question" placeholder="Ask AI" required><button>Send</button></form>
+  </div>
+  {% endif %}
+</div>
+
+
+

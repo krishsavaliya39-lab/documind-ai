@@ -1,0 +1,9 @@
+{% include 'style.html' %}
+<style>.helptext ul{margin:4px 0;padding-left:18px}.helptext li{background:none;border:0;padding:0;margin:0}</style>
+<h2>&#128221; Register</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button>Register</button>
+</form>
+<p>Already have an account? <a class="btn" href="{% url 'login' %}">Login</a></p>

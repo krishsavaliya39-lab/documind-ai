@@ -1,0 +1,13 @@
+{% include 'style.html' %}
+<style>
+.errorlist{list-style:none;padding:0}
+.errorlist li{background:#fdecec;border:2px solid #c00;color:#c00;font-weight:700}
+</style>
+<h2>&#128274; Login</h2>
+{% for m in messages %}<div class="ok">{{ m }}</div>{% endfor %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button>Login</button>
+</form>
+<p>New user? <a class="btn" href="{% url 'register' %}">Register</a></p>
